@@ -1,6 +1,5 @@
 package com.example.flowtask.ui.add
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.viewModels
@@ -8,10 +7,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doOnTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.example.flowtask.FlowTaskApplication
-import com.example.flowtask.data.database.entities.MasterTask
 import com.example.flowtask.databinding.ActivityAddProjectBinding
 import com.example.flowtask.ui.ViewModelFactory
-import com.example.flowtask.ui.main.ProjectDetailsActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import android.view.View

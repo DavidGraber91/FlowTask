@@ -19,7 +19,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.flowtask.FlowTaskApplication
 import com.example.flowtask.R
-import com.example.flowtask.data.database.dao.HistoryWithTaskName
 import com.example.flowtask.databinding.ActivityProjectDetailsBinding
 import com.example.flowtask.ui.ViewModelFactory
 import com.example.flowtask.ui.details.NextTaskDialogFragment
@@ -28,9 +27,9 @@ import com.example.flowtask.ui.details.ProjectDetailsViewModel
 import com.example.flowtask.ui.managetasks.ManageTasksActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.transition.MaterialSharedAxis
-import com.example.flowtask.data.FlowTaskRepository
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+
 
 class ProjectDetailsActivity : AppCompatActivity(), NextTaskDialogListener {
 
