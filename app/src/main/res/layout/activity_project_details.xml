@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.main.ProjectDetailsActivity"> <!-- תיקון נתיב קונטקסט -->
+
+    <!-- סרגל כלים עליון עם כפתור חזרה -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar_details"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@drawable/baseline_chevron_right_24"
+        android:scaleType="fitCenter"
+        app:navigationIconTint="?attr/colorControlNormal"
+        android:contentDescription="@string/back"/>
+
+    <!-- שם הפרויקט -->
+    <TextView
+        android:id="@+id/text_view_project_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginTop="16dp"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        app:layout_constraintTop_toBottomOf="@id/toolbar_details"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/button_edit_project"
+        tools:text="שם ארוך מאוד של פרויקט כדי לבדוק גלישה" />
+
+    <!-- כפתור עריכת שם הפרויקט והערה כללית -->
+    <ImageButton
+        android:id="@+id/button_edit_project"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_edit"
+        android:scaleType="fitCenter"
+        android:layout_margin="8dp"
+        app:layout_constraintEnd_toStartOf="@id/button_delete_project"
+        app:layout_constraintTop_toTopOf="@id/text_view_project_title"
+        app:layout_constraintBottom_toBottomOf="@id/text_view_project_title"
+        android:contentDescription="@string/edit_project"
+        app:tint="?attr/colorControlNormal" />
+
+    <!-- כפתור מחיקת פרויקט -->
+    <ImageButton
+        android:id="@+id/button_delete_project"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginEnd="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_delete"
+        android:scaleType="fitCenter"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/text_view_project_title"
+        app:layout_constraintBottom_toBottomOf="@id/text_view_project_title"
+        app:tint="?attr/colorControlNormal"
+        android:contentDescription="@string/delete_project" />
+
+    <!-- ========================================================== -->
+    <!--           השינוי המרכזי נמצא כאן - שימוש ב-TextSwitcher      -->
+    <!-- ========================================================== -->
+    <TextSwitcher
+        android:id="@+id/textSwitcherCurrentTaskTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.35">
+
+        <!-- Template לטקסט שיוצג. TextSwitcher ישתמש בזה כדי ליצור את ה-Views. -->
+        <!-- אין צורך לתת להם ID. העיצוב צריך להיות זהה למה שהיה קודם. -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textAppearance="?attr/textAppearanceDisplayMedium"
+            android:textStyle="bold"
+            tools:text="החלקה ימינה ושמאלה"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textAppearance="?attr/textAppearanceDisplayMedium"
+            android:textStyle="bold"/>
+
+    </TextSwitcher>
+
+    <!-- חיווי ויזואלי למצב היסטוריה (הוספתי אותו מההצעה הקודמת שלי) -->
+    <TextView
+        android:id="@+id/text_view_history_mode_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/history_mode"
+        android:background="@drawable/chip_background"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="4dp"
+        android:textColor="?attr/colorOnSecondaryContainer"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/textSwitcherCurrentTaskTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp"
+        tools:visibility="visible"
+        />
+
+
+    <!-- הערה ספציפית למשימה -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_layout_specific_note"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="16dp"
+        android:hint="@string/specific_note_for_this_task"
+        app:layout_constraintTop_toBottomOf="@id/text_view_history_mode_indicator"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_text_specific_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- הערה כללית לפרויקט -->
+    <TextView
+        android:id="@+id/label_general_note"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/general_project_note"
+        android:textAppearance="?attr/textAppearanceLabelMedium"
+        app:layout_constraintEnd_toEndOf="@id/input_layout_specific_note"
+        app:layout_constraintTop_toBottomOf="@id/input_layout_specific_note"/>
+
+    <TextView
+        android:id="@+id/text_view_general_note"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:padding="8dp"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        app:layout_constraintStart_toStartOf="@id/input_layout_specific_note"
+        app:layout_constraintEnd_toEndOf="@id/input_layout_specific_note"
+        app:layout_constraintTop_toBottomOf="@id/label_general_note"
+        tools:text="זוהי הערה כללית שתופיע בכל המשימות של הפרויקט. היא ארוכה כדי לבדוק איך זה נראה."/>
+
+    <!-- כפתור "בוצע" -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_done"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="@string/done"
+        android:paddingHorizontal="48dp"
+        android:paddingVertical="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- חץ ניווט לפרויקט הקודם -->
+    <ImageButton
+        android:id="@+id/button_prev_project"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_chevron_left"
+        android:scaleType="fitCenter"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        app:layout_constraintEnd_toStartOf="@id/button_done"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/button_done"
+        app:layout_constraintBottom_toBottomOf="@id/button_done"
+        app:tint="?attr/colorControlNormal"
+        android:contentDescription="@string/previous_project" />
+
+    <!-- חץ ניווט לפרויקט הבא -->
+    <ImageButton
+        android:id="@+id/button_next_project"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/ic_chevron_right"
+        android:scaleType="fitCenter"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        app:layout_constraintStart_toEndOf="@id/button_done"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/button_done"
+        app:layout_constraintBottom_toBottomOf="@id/button_done"
+        app:tint="?attr/colorControlNormal"
+        android:contentDescription="@string/next_project" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">פרויקטור</string>
+    <string name="add_new_project">פרויקט חדש</string>
+    <string name="delete_project">מחיקת הפרויקט</string>
+    <string name="edit_project">עריכה</string>
+    <string name="specific_note_for_this_task">הערה למשימה</string>
+    <string name="general_project_note">הערה כללית</string>
+    <string name="done">בוצע</string>
+    <string name="previous_project">לפרויקט הקודם</string>
+    <string name="next_project">לפריוקט הבא</string>
+    <string name="what_is_the_next_task">מה המשימה הבאה</string>
+    <string name="project_completed">המשימה הושלמה</string>
+    <string name="edit_task_list">ערוך רשימה</string>
+    <string name="cencal">ביטול</string>
+    <string name="create_project">צור פריוקט</string>
+    <string name="choice_mision">לחץ לבחירת משימה</string>
+    <string name="back">חזרה</string>
+    <string name="history_mode">מצב היסטוריה (צפייה בלבד)</string>
+    <string name="action_export_csv">ייצוא ל CSV</string>
+</resources>

@@ -1,0 +1,28 @@
+<!-- res/layout/item_manage_task.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:andriod="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:padding="16dp"
+    android:gravity="center_vertical">
+
+    <TextView
+        android:id="@+id/text_view_task_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        tools:text="שם המשימה" />
+
+    <ImageButton
+        android:id="@+id/button_delete_task"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="מחק משימה"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_delete"
+        andriod:tint="?attr/colorControlNormal" />
+</LinearLayout>

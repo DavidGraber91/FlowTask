@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.add.AddProjectActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar_add_project"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:textAlignment="textStart"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationIconTint="?attr/colorControlNormal"
+        app:navigationIcon="@drawable/baseline_chevron_right_24"
+        app:title="יצירת פרויקט חדש" /> <!-- אייקון X לביטול -->
+
+    <!-- קלט שם הפרויקט (חובה) -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_layout_project_name"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="24dp"
+        android:hint="שם הפרויקט (חובה)"
+        app:layout_constraintTop_toBottomOf="@id/toolbar_add_project"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_text_project_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textCapSentences"
+            android:visibility="visible" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- קלט הערה כללית (אופציונלי) -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_layout_general_note"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="16dp"
+        android:hint="@string/general_project_note"
+        app:layout_constraintTop_toBottomOf="@id/input_layout_project_name"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_text_general_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:gravity="top"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- טקסט או כפתור לבחירת המשימה הראשונה -->
+    <TextView
+        android:id="@+id/text_select_first_task"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="16dp"
+        android:text="@string/choice_mision"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
+        android:textColor="?attr/colorOnSurface"
+        android:gravity="center"
+        app:layout_constraintTop_toBottomOf="@id/input_layout_general_note"
+        app:layout_constraintStart_toStartOf="@id/input_layout_general_note"
+        app:layout_constraintEnd_toEndOf="@id/input_layout_general_note"
+        tools:ignore="InvalidId" />
+
+    <!-- קלט הערה ספציפית למשימה (מוסתר כברירת מחדל) -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_layout_specific_note"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:visibility="gone"
+        tools:visibility="visible"
+        android:hint="@string/specific_note_for_this_task"
+        app:layout_constraintTop_toBottomOf="@id/text_select_first_task"
+        app:layout_constraintStart_toStartOf="@id/text_select_first_task"
+        app:layout_constraintEnd_toEndOf="@id/text_select_first_task">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_text_specific_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textMultiLine"
+            android:minLines="2"
+            android:gravity="top"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+    <!-- כפתור ביטול -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_cancel"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:text="@string/cencal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/guideline_center"/>
+
+    <!-- כפתור אישור -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/button_confirm"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:text="@string/create_project"
+        android:enabled="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/guideline_center"/>
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

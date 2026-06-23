@@ -1,0 +1,34 @@
+<!-- res/layout/dialog_edit_project.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_layout_edit_project_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="שם הפרויקט">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_text_edit_project_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/input_layout_edit_general_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="הערה כללית">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_text_edit_general_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minLines="3"
+            android:gravity="top"/>
+    </com.google.android.material.textfield.TextInputLayout>
+</LinearLayout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- צבע הרקע של הצ'יפ.
+         זהו צבע סטנדרטי של Material 3 שיתאים את עצמו
+         לערכת הנושא של המשתמש (בהיר/כהה). -->
+    <solid android:color="?attr/colorSecondaryContainer" />
+
+    <!-- הגדרת פינות מעוגלות.
+         ערך גבוה יותר ייתן עיגול משמעותי יותר. -->
+    <corners android:radius="8dp" />
+
+</shape>
